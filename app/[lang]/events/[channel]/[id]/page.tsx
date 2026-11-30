@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const dict = getDict(locale);
   const subPath = `/events/${view.channel}/${view.id}`;
   const url = canonicalFor(locale, subPath);
-  const title = eventMetaTitle(view, d);
+  const title = eventMetaTitle(view, d, { hasSigma: sigmaLinksFor(view).total > 0 });
   const description = view.summary;
   const image = `${url}/opengraph-image`;
   return {

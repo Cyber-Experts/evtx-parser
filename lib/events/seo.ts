@@ -36,10 +36,18 @@ const OFFICIAL_TITLE_CHANNELS = new Set(["security"]);
  */
 export function eventMetaTitle(
   view: Pick<EventView, "id" | "title" | "shortTitle" | "channel" | "channelInfo">,
-  d: Pick<EventsDict, "heading">,
+  d: Pick<EventsDict, "heading" | "titleExtras">,
+  opts: { hasSigma?: boolean } = {},
 ): string | { absolute: string } {
   if (OFFICIAL_TITLE_CHANNELS.has(view.channel)) {
     const official = eventHeadingText({ ...view, shortTitle: view.title }, d);
+    // 2026-11-30 CTR test: the bare official message reads exactly like the
+    // Microsoft Learn and Ultimate Windows Security results above it, and the
+    // Security entries got ~0% CTR. Say what the page adds instead of the
+    // site name. Rollback: drop `titleExtras` from the dictionary.
+    const extras = opts.hasSigma ? d.titleExtras?.sigma : d.titleExtras?.plain;
+    const withExtra = extras?.map((x) => official + x).find((t) => t.length <= TITLE_MAX);
+    if (withExtra) return { absolute: withExtra };
     if (official.length <= TITLE_MAX) {
       return official.length + SUFFIX.length <= TITLE_MAX ? official : { absolute: official };
     }

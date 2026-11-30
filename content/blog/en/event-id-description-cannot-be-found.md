@@ -1,5 +1,6 @@
 ---
 title: "\"The description for Event ID cannot be found\": fix it"
+seoTitle: "Description for Event ID Cannot Be Found: Cause and Fix"
 description: "Why Event Viewer says the description for an Event ID cannot be found, what %%1833-style codes mean, and how to read the event anyway, offline."
 date: "2026-09-24"
 tags:
