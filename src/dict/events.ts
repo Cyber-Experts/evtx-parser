@@ -32,6 +32,12 @@ export type EventsDict = {
   englishTitle: string;
   /** {prefix}{id}{title} — "Sysmon Event ID 1: Process creation". */
   heading: string;
+  /**
+   * Optional <title> add-ons for official-message channels, tried in order;
+   * the first that keeps the title within 60 characters wins. `sigma` is used
+   * when bundled SigmaHQ rules target the event, `plain` otherwise.
+   */
+  titleExtras?: { sigma: string[]; plain: string[] };
   factsEventId: string;
   factsChannel: string;
   factsProvider: string;
@@ -100,6 +106,10 @@ const en: EventsDict = {
   englishBadge: "English",
   englishTitle: "Not translated yet: opens the English entry",
   heading: "{prefix}Event ID {id}: {title}",
+  titleExtras: {
+    sigma: [" (fields + Sigma rules)", " (fields, Sigma)", " (Sigma rules)"],
+    plain: [" (fields explained)", " (fields)"],
+  },
   factsEventId: "Event ID",
   factsChannel: "Channel",
   factsProvider: "Provider",
